@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pseudo-classes</title>
+    <style>
+        div{
+            display: inline-block;
+            background-color: burlywood;
+            border: 2px solid black;
+            text-align: center;
+            vertical-align: middle;
+            width: 300px;
+            height: 300px;
+        }
+        div:hover{
+            background-color: crimson;
+        }
+        div.active{
+            background-color: chartreuse;
+        }
+        #ex2:active{
+            background-color: darkgreen;
+        }
+        /*neste exemplo abaixo selecionamos o id da div e com o sinal de (>) depois selecionamos o filho da classe no caso (h3)
+        Adicionamos o (display : nome) para não aparecer nada na div */
+        #ex3:hover >h3{
+            display: block;
+            color: blue;
+            margin-top: 205px;
+        }
+        /* Aqui quando passar o mouse por cima da area ira aparecer a imagem */
+        #ex3:hover{ 
+            background-image: url("emojiz.pgp");
+            width: 300px;
+            height: 300px;
+        }
+        /*Aqui quando mostrar o h3 vai adicionar um pseudo-element que esta dentro do content antes (before) e depois (after)*/
+        h3::before{
+            content: ">>";
+        }
+        h3::after{
+            content:"<<";
+        }
+        #ex20:checked{
+            background-color: blueviolet;
+        }
+
+    
+    </style>
+</head>
+<body>
+    <h1>pseudo-classes</h1>
+    <p>pseudo-classes ela deve estar relacionada a uma classe e ela esta diretamente relacionada  ao (estado) de um elementoex:</p>
+    <P>pseudo-element esta relacionado ao elemanto, eles alteram o conteudo periferico de um elemanto ex:</P>
+    <p>Se ele está marcado,</p>
+    <p>Se ele esta vazio,</p>
+    <p>Se ele esta desabilitado, entre outros.</p>
+    <p>Para selecionarmos pseudo-classes utilizamos o (:) mais o estado.</p>
+    <p>Para adicionarmos pseudo-element utilizamos o (::)</p>
+    <p>Para selecionarmos o children(filho)na hierarquia utilizamos o (>)</p>
+    <h4>Vamos criar algumas divs para exemplificar nossas pseudo-classes.</h4>
+    <div id="ex1">Exemplo1</div>
+    <div id="ex2" for="ex20">Exemplo2</div>
+    <div id="ex3">Exemplo3
+        <p>Passe o mouse aqui nesta área</p>
+        <h3>ola, vc conseguiu ver a mensagem oculta</h3>
+    
+    </div>
+
+
+
+    
+</body>
+</html>

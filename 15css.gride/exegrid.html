@@ -1,0 +1,245 @@
+Pular para o conteúdo
+
+ChatGPT
+
+Entrar
+Você disse:
+corrija
+O ChatGPT disse:
+Claro! Por favor, envie o texto que você gostaria que eu corrigisse.
+
+Você disse:
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grid</title>
+    <style>
+            
+        body {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1f 1fr 1f 1fr 1fr ; /*ou repeat(6, 1fr) */
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1rf 1fr 1fr 1fr 1fr 1fr 1fr;
+        background-color: aquamarine;
+        gap: 5px;
+        height: 100;
+
+        }
+        header {
+            grid-column:13/1;
+            grid-row:1;
+            background-color: rgb(21, 98, 73);
+        }
+        section {
+            grid-column:12;
+            grid-row:13/1;
+            background-color: rgb(152, 146, 58);
+
+        }
+        nav{
+            grid-column:2;
+            grid-row:2;
+            background-color: rgb(146, 152, 58);
+        }
+        #a2{
+            grid-column:3/13;
+            grid-row:2;
+            background-color: rgb(146, 152, 58);
+        }
+        aside{
+            grid-column:2;
+            grid-row:3;
+            background-color: rgb(152,146, 58);
+        }
+        article{
+            grid-column: 13;
+            grid-row:13;
+            background-color: rgb(152, 146, 58);
+        
+        }
+        #a3{
+            grid-column: 4;
+            grid-row: 3;
+            background-color: rgb(155, 145, 58);
+        }
+    
+        #a4{
+            grid-column: 5;
+            grid-row: 4;
+            background-color: rgb(152,146, 58);
+        }
+    
+        #a5{
+            grid-column: 6;
+            grid-row: 4;
+            background-color: rgb(152,146, 58);
+        }
+    
+        #a6{
+            grid-column: 7;
+            grid-row: 5/7;
+            background-color: rgb(152,146, 58);
+            
+        }
+    
+        #a7{
+            grid-column: 8;
+            grid-row: 5/7;
+            background-color: rgb(152,146, 58);
+        
+        }
+    
+        #a8{
+        grid-column: 9;
+        grid-row: 5/7;
+        background-color: rgb(152,146, 58);
+    }
+
+    
+        #a9{
+        grid-column: 10;
+        grid-row: 5/7;
+        background-color: rgb(152,146, 58);
+    }
+
+    
+        #a10{
+        grid-column: 11;
+        grid-row: 5/7;
+        background-color: rgb(152,146, 58);
+    }
+
+    
+        #a11{
+        grid-column: 12;
+        grid-row: 11/13;
+        background-color: rgb(152,146, 58);
+    }
+
+    
+        #a12{
+        grid-column: 12;
+        grid-row: 11/12;
+        background-color: rgb(152,146, 58);
+    }
+    
+        
+        
+    </style>
+</head>
+<body>
+    <nav></nav>
+    <header></header>
+    <section></section>
+    <article></article>
+    <aside></aside>
+    <div id="a2"></div>
+    <div id="a3"></div>
+    <div id="a4"></div>
+    <div id="a5"></div>
+    <div id="a6"></div>
+    <div id="a7"></div>
+    <div id="a8"></div>
+    <div id="a9"></div>
+    <div id="a10"></div>
+    <div id="a11"></div>
+    <div id="a12"></div>
+    
+    
+</body>
+</html>
+
+        </style>
+    </title>
+</head>
+<body>
+    
+</body>
+</html>
+O ChatGPT disse:
+Seu código HTML e CSS tem uma estrutura geral válida, mas há vários erros e inconsistências que podem causar comportamento inesperado. Abaixo, farei a correção completa, explicando o que foi ajustado:
+
+✅ Principais erros corrigidos:
+grid-template-columns e grid-template-rows:
+
+Estavam com 1f e 1rf (errado). O correto é 1fr.
+
+height: 100;:
+
+Faltou unidade (px, %, etc.). Provavelmente quis dizer 100vh.
+
+grid-column:13/1:
+
+A ordem correta é do menor para o maior (1 / 13), não o contrário.
+
+Tags <title>, <style> e <head> estavam duplicadas e mal fechadas no final.
+
+Alguns elementos estavam com grid-column: 12;, o que indica apenas uma linha. Se deseja estender por colunas, use intervalo: 12 / 13.
+
+✅ Versão corrigida do código:
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Corrigido</title>
+  <style>
+    body {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr); /* 12 colunas */
+      grid-template-rows: repeat(12, 1fr); /* 12 linhas */
+      background-color: aquamarine;
+      gap: 5px;
+      height: 100vh;
+      margin: 0;
+    }
+
+    header {
+      grid-column: 1 / 13;
+      grid-row: 1;
+      background-color: rgb(21, 98, 73);
+    }
+
+    section {
+      grid-column: 1 / 13;
+      grid-row: 2;
+      background-color: rgb(152, 146, 58);
+    }
+
+    nav {
+      grid-column: 1 / 3;
+      grid-row: 3;
+      background-color: rgb(146, 152, 58);
+    }
+
+    #a2 {
+      grid-column: 3 / 13;
+      grid-row: 3;
+      background-color: rgb(146, 152, 58);
+    }
+
+    aside {
+      grid-column: 1 / 3;
+      grid-row: 4;
+      background-color: rgb(152, 146, 58);
+    }
+
+    article {
+      grid-column: 1 / 13;
+      grid-row: 12;
+      background-color: rgb(152, 146, 58);
+    }
+
+    #a3 {
+      grid-column: 4;
+      grid-row: 4;
+      background-color: rgb(155, 145, 58);
+    }
+
+    #a4{
+
+    
+      grid-column: 5;
+      grid-row: 5;
+      background-color: rgb

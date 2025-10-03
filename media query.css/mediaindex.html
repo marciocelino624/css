@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>média query</title>
+</head>
+<body>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="=IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="style-print.css" media="print">
+        <!--media types e media features-->
+        <link rel="stylesheet" href="style-horizontal.css" media="screem and (orientation:landscape)">
+        <link rel="stylesheet"href= "style-vertical.css" media="screen and (orientation:portrait)">
+        <link rel="stylesheet"href= "style-geral.css" media="all">
+        <style>
+
+        </style>
+        
+    </head>
+    
+</body>
+<header>
+    <h1>Media query Media features.</h1>
+    <div id="menu" class="lista">
+        <input class="a2" id="titulo-1" type="checkbox">
+        <div class="a1">
+            <label for="titulo-1">
+                <h2 class="titulo">Menu</h2>
+            </label>
+            <div class="a3">
+                <a class="=conteudo"href="#">teste</a>
+                <a class="=conteudo"href="#">teste3</a>
+                <a class="=conteudo"href="#">teste4</a>
+                <a class="=conteudo"href="#">teste</a>
+                <a class="=conteudo"href="#">teste</a>
+                <a class="=conteudo"href="#">teste</a>
+            </div>
+        </div>
+
+    </div>
+    <nav>
+        <a href="">teste1</a>
+        <a href="">teste</a>
+        <a href="">teste</a>
+        <a href="">teste</a>
+        <a href="">teste5</a>
+    </nav>
+</header>
+<main>
+    <section>
+        <h2>com o media query vamos criar configurações adequadas para cada tela, vamos</h2>
+        <p>lá em cima no link css (link rel="stylesheet"href="style.css" ) vamos inserir o media depois do href (link rel="stylesheet"href="style.css" media="")</p>
+        <h2>temos alguns tipos de media.</h2>
+        <p>media="all" para todos os tipos.</p>
+        <p>media="screen para telas.</p>
+        <p>media "print"para impressão.</p>
+        <h2>Em screen temos ainda algumas configurações</h2>
+        <p>media="screen and (orientation:landscape)" para paginas na horizontal ou paisagem</p>
+        <p>media="screem and (orientation:portrait)"para paginas na vertical ou retrato</p>
+    </section>
+    <section>
+        <h2>podemos tambem fazer outras configurações mais personalizadas de acordo com a tabela:</h2>
+        <p>telas pequenas até 600px.</p>
+        <p>celular de 600px até 768px.</p>
+        <p>tablet de 768px ate 992px</p>
+        <p>desktop 992px até 1200px</p>
+        <p>telas acima de 1200px</p><br>
+        <p>utilizamos o media de acordo coma pagina :</p>
+        <p>@media screenand (main-widdth:768px)</p>
+
+    </section>
+    <article>
+        <h3>texto</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem iusto quis maiores nostrum vitae, reiciendis, earum quos voluptate ipsam magni id minima voluptatem. Aperiam libero minima nemo. Deserunt, perferendis. Quia, temporibus! Blanditiis itaque a cumque consequuntur tempore quo illum impedit reiciendis saepe! Natus modi blanditiis, vel, at itaque atque optio voluptatibus, dolorem alias libero possimus? Deleniti rerum atque eaque eos nulla quod doloribus ea sunt, error ipsa ex quos vel velit cupiditate! Magnam illum dignissimos veritatis corporis quasi blanditiis nobis, impedit architecto? Recusandae voluptates eum ab enim dolorum, cum est incidunt necessitatibus nostrum beatae suscipit laboriosam? Dicta rem possimus nesciunt? </p>
+    </article>
+</main>
+</html>

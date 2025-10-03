@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulario</title>
+</head>
+<style>
+    /*Reset simples para manter consistência*/
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        color: #333;
+        padding: 20px;
+    }
+
+    form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: 0 auto;
+        box-shadow: 0 4px 10px rgb(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #2f4f4f;
+        color: #fff;
+        border-radius: 5px;
+        font-size: 18px;
+    }
+
+    Select,
+    input[type=text],
+    button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    label {
+        display: block;
+        margin: 5px 0;
+        cursor: pointer;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        margin-right: 8px;
+    }
+
+    button {
+        background: #2f4f4f;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: #1c2c2c;
+    }
+</style>
+
+<body>
+
+</body>
+<h1>formularios</h1>
+<!--pergunta com menu suspeito-->
+<h2>Qual seu time do coração?</h2>
+<Select name="time" required>
+    <option value="" disabled selected>Selecione seu time</option>
+    <option value="atletico">Atletico</option>
+    <option value="america">América</option>
+    <option value="vila nova">Vila nova</option>
+    <option value="cruzeiro">cruzeiro</option>
+</Select>
+<!-- pergunta com checkboxes-->
+<h2>Qual brinde você gostaria de ganhar?</h2>
+<label><input type="checkbox" name="brinde" value="camisa">camisa do time</label>
+<label><input type="checkbox" name="brinde" value="ingresso">ingresso vip</label>
+
+<!--pergunta com radio buttons-->
+<h2>você ja foi no estadio em dia de jogos</h2>
+<label><input type="radio =" brinde value="sim">já fui ao mineirão</label>
+<label><input type="radio" name="pesquisa" value="não">não fui ao meneirão</label>
+
+<!--pergunta com frequencia de visitas-->
+<h2>Aproximadamente quantas vezes?</h2>
+<h2>você ja foi no estadio em dia de jogos</h2>
+<label><input type="radio=" name="vezes" value="0">0 vezes</label>
+<label><input type="radio" name="vezes" value="1a3"> 1 a 3 vezes</label>
+<label><input type="radio=" name="vezes" value="4a7">4 a 7vezes</label>
+<label><input type="radio" name="vezes" value="mais7">acima de 7</label>
+
+<!--sugestão livre-->
+<form name="submit-to-google-sheet1">
+    <h2>Deixe aqui sua sugestão.</h2>
+    <input name="sugestão" type="text" placeholder="mensagem">
+
+    <!--Botão-->
+    <button type="submit"> cadastre</button>
+</form>
+
+<script>
+    //url do google apps script para salvar os dados no google sheets
+    const scripturl = 'https://script.google.com/macros/s/Akfytvagpx76y74m87Vajcf_w-Sx11h9dbww0RTiyIF9pmvaAdoUvKfhf1mgt00Ih_tRx/exerc';
+    const form = document.forms['submit-to-google-sheet1']
+
+    //captura o evento de envio do formulário
+    form.addEventlististener('submit', e => {
+        e.preventDefault(), //impede o recarregamento da pagina
+
+            //Emvia os dados para o google o google sheets via post
+            fetch(scripturl, { method: 'post', body: new formdata(form) })
+                .then(response => console.log("Success!", response))
+                .catch(console.error('Error!', error.messege));
+
+        //Limpa o formulario após envio
+        form.reset();
+    })
+</script>
+
+</body>
+
+</html>
+<script>
+    <!--var sheetName ='sheet1'
+    var scriptprop = propertiesService.getScriptProperties()
+    
+    function intialseptup(){
+    var activeSpreadsheet = Spreadsheetapp.getActiveSpreadsheet()
+    Scriptprop.Setproperty('key', activeSpreadsheet.getId())
+    }
+    function doPost (e) {
+    var lock = lockService.getScriptlock()
+    lock.tryLock(10000)
+    
+    
+    try {
+    var doc =SpreadsheetApp.openById(scriptProp.getProperty('key'))
+    var sheet = doc.getSheetByName(sheetname)
+    
+    var headers =sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    var nextRow =sheet.getLasttRow() +1
+
+    var newRow = headers.map(function(header) {
+    return header === 'timestamp' ? new Date() : e.parameter[header]
+    })
+    
+    sheet.getRange(nextRow,1, 1, newRow.length).setValues([newRow])
+    
+    return contentService
+      .createTextOutput(JSON.string({ 'result': 'sucess','row': nextRow}))
+      .setMimeType(contentService.MimeType.JSON)
+    }
+    catch (e) {
+        return contentService
+           .createTextOutput(JSON.stringify({'result': 'error', 'error': e }))
+           .setMimeType(contentService.MimeType.JSON)
+    }
+    finally {
+        lock.releaseLock()
+    }
+ } -->
+ 
+  

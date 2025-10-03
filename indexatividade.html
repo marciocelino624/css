@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>atividade flexbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin-left: 70px;
+            margin-right: 100px;
+        }
+
+        .caixa1 {
+            width: 30%;
+            height: 10vh;
+            border: 4px solid black;
+        }
+
+        .caixa2 {
+            width: 50%;
+            height: 25vh;
+            border: 10px solid black;
+        }
+
+       
+
+        .area1 {
+            display: flex;
+            background-color: rgb(219, 219, 22);
+            align-items: center;
+            justify-content: space-between;
+            height: 150px;
+            width: 100%;
+            padding:100px;
+        }
+        .area2 {
+            display: flex;
+            background-color: rgb(219, 22, 104);
+            align-items: center;
+            justify-content: space-around;
+            height: 150px;
+            width: 100%;
+            padding: 140px;
+        }
+        .area3 {
+            display: flex;
+            gap: 30px;
+            background-color: rgb(136, 73, 73);
+            align-self: center;
+            justify-content: center;
+            height: 230px;
+            width: 100%;
+            padding: 20px;
+        }
+        .area4 {
+            display: flex;            
+            background-color: rgb(9, 204, 218);
+            align-items: center;
+            justify-content: space-between;
+            height: 240px;
+            width: 100%;
+          
+            
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    
+    <div class="area1">
+        <div class="caixa1">1</div>
+        <div class="caixa1">2</div>
+    </div>
+    <div class="area2">
+        <div class="caixa1">1</div>
+        <div class="caixa1">2</div>
+        <div class="caixa1">3</div>
+
+    </div>
+    <div class="area3">
+        <div class="caixa1">1</div>
+        <div class="caixa1">2</div>
+    </div>
+    <div class="area4">
+        <div class="caixa1">1</div>
+        <div class="caixa1">2</div>
+    </div>
+       
+    
+
+
+</body>
+
+</html>

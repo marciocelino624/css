@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cadastro</title>
+</head>
+<body>
+    
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      padding: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2 {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #2f4f4f;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 18px;
+    }
+
+    select, input[type="text"], button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    button {
+      background: #2f4f4f;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1c2c2c;
+    }
+  </style>
+</head>
+<body>
+
+  <form name="submit-to-google-sheet1">
+    <h1>Formulário</h1>
+
+    
+
+    <h2>Digite seu Nome.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+    
+
+    
+    <h2>Digite seu CPF.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+
+    <h2>Digite seu Endereço.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+    <h2>Digite seu sexo?</h2>
+<Select name="sexo" required>
+    
+    <option value="Feminino">Feminino</option>
+    <option value="Masculino">Masculino</option>
+    <option value="Indefinido">Indefinido</option>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+
+    <h2>Digite sua Renda.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+
+    <h2>Digite sua escolaridade.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem">
+
+    <h2>Digite se è PCD.</h2>
+    <input name="sugestao" type="text" placeholder="mensagem">
+
+    
+
+    <h2>Deixe aqui sua sugestão.</h2>
+    <input name="sugestao" type="text" placeholder="Mensagem"/>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/SEU_SCRIPT_URL_AQUI/executar';
+    const form = document.forms['submit-to-google-sheet1'];
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+          alert('Formulário enviado com sucesso!');
+          form.reset();
+        })
+        .catch(error => {
+          console.error('Erro!', error.message);
+          alert('Erro ao enviar. Tente novamente.');
+        });
+    });
+  </script>
+
+</body>
+</html>
